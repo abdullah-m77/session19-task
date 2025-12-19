@@ -1,0 +1,17 @@
+CREATE TABLE customers (
+  id int PRIMARY KEY,
+  name varchar(50),
+  country varchar(50),
+  age int ,
+  spending DECIMAL(10,2)
+);
+ INSERT INTO customers(id,name,country,age,spending)VALUES
+  ('1','Abdullah','Egypy','20','1000'),
+  ('2','Ali','Egypy','25','2000'),
+  ('3','Omer','UK','30','3000');
+  SELECT *FROM customers;
+  SELECT *FROM customers ORDER BY age;
+  SELECT SUM(spending),country FROM customers GROUP by country;
+  SELECT AVG(spending),country FROM customers GROUP by country;
+  SELECT SUM(spending),country FROM customers GROUP by country HAVING SUM(spending)>'1000';
+  SELECT AVG(spending),country FROM customers GROUP by country HAVING AVG(spending)>'500';
